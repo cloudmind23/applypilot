@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ApplyPilot</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #181b22; --border: #2a2f3a;
+    --text: #e8eaed; --muted: #9aa3b2; --accent: #4f8cff;
+    --good: #3ddc97; --mid: #e8b339; --low: #e85d5d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0; padding: 32px;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 920px; margin: 0 auto 24px;
+  }
+  .header h1 { font-size: 22px; margin: 0; }
+  .stats { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+  .stats b { color: var(--text); }
+  button, .btn {
+    background: var(--accent); color: white; border: none;
+    padding: 8px 16px; border-radius: 6px; font-size: 14px;
+    cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  button.secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  .container { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .card-top h2 { font-size: 17px; margin: 0 0 4px; }
+  .company { color: var(--muted); font-size: 14px; }
+  .score {
+    font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .score.good { background: rgba(61,220,151,0.15); color: var(--good); }
+  .score.mid { background: rgba(232,179,57,0.15); color: var(--mid); }
+  .reasoning { color: var(--muted); font-size: 13px; margin: 10px 0; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+  pre {
+    white-space: pre-wrap; font-family: inherit; font-size: 13.5px;
+    background: var(--bg); padding: 14px; border-radius: 8px; margin-top: 10px;
+    border: 1px solid var(--border); line-height: 1.5;
+  }
+  .actions { display: flex; gap: 8px; margin-top: 14px; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🛰️ ApplyPilot</h1>
+    <div class="stats">
+      <span><b>{{ queue_count }}</b> in queue</span>
+      <span><b>{{ applied_count }}</b> applied</span>
+      <span><b>{{ skipped_count }}</b> skipped</span>
+      <form method="post" action="/refresh" style="display:inline">
+        <button type="submit">Refresh listings</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container">
+    {% if not queue %}
+      <div class="empty">Queue's empty. Hit "Refresh listings" to pull new jobs, or check back later.</div>
+    {% endif %}
+
+    {% for job in queue %}
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h2>{{ job.title }}</h2>
+          <div class="company">{{ job.company }} · {{ job.location }} · via {{ job.source }}</div>
+        </div>
+        <div class="score {{ 'good' if job.fit_score >= 85 else 'mid' }}">{{ job.fit_score|round|int }}% fit</div>
+      </div>
+      <div class="reasoning">{{ job.fit_reasoning }}</div>
+
+      <details>
+        <summary>View tailored resume bullets + cover letter</summary>
+        <pre>{{ job.tailored_resume_bullets }}</pre>
+        <pre>{{ job.cover_letter }}</pre>
+      </details>
+
+      <div class="actions">
+        <a class="btn" href="{{ job.url }}" target="_blank">Open job & apply →</a>
+        <form method="post" action="/jobs/{{ job.id }}/mark-applied">
+          <button type="submit">Mark applied</button>
+        </form>
+        <form method="post" action="/jobs/{{ job.id }}/skip">
+          <button type="submit" class="secondary">Skip</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+PASTE YOUR FULL RESUME TEXT HERE BEFORE RUNNING THE PIPELINE.
+
+This file is read directly by app/matcher.py and app/tailor.py -- it's
+the ground truth Claude uses to score job fit and write your tailored
+materials. The more detail (real bullet points, metrics, tech stack per
+role), the better the output. Plain text is fine, no formatting needed.
+
+Ahmed 'Ed' Mohamed
+Washington, DC | ahmedmo@umich.edu | (734)-635-7830 | [www.linkedin.com/in/ahmedmo23]
+Education
+UNIVERSITY OF MICHIGAN, ANN ARBOR, MI Bachelor of Arts in Political Science  
+Professional Summary & Skills
+Degree Awarded
+ DevSecOps Engineer and Customer-Facing Engineer with 5+ years of experience supporting cloud infrastructure, Kubernetes, CI/CD pipelines, Data Centers and secure DoD/FedRAMP environments.
+ Certification: AWS Cloud Practitioner - Certified, Comptia Security+ -Certified, and Introduction to AI by Google -Certified.
+ Possess strong practical experience with various Linux distributions, while utilizing system administration skill-set to troubleshoot virtual machines, k8's clusters and network protocols.
+ Proficient in Go, and have a solid technical understanding of Terraform, Pulumi, Kubernetes, Helm, Docker, Prometheus and Grafana.
+ Customer-facing engineer with 4+ years of experience in cloud implementations, migrations, and upgrades on GCP and AWS. Skilled in building and deploying micro services-based applications in the cloud using CI/CD tools like Circleci, Gitlabs, ArgoCD.
+ DevSecOps & AI Engineer Projects: RootLens- AI Kubernetes Troubleshooter , Kubernetes, Claude API, and RAG- (Retrieval-Augmented Generation API) | Python, FastAPI, LangChain, FAISS, Claude API - Github Repo - https://github.com/cloudmind23
+Professional Experience
+Second Front
+Customer Ops Engineer (DevSecOps)
+Washington DC    
+November 2024 – January 2026
+	Support deployment and operation of mission-critical applications running within AWS GovCloud IL2, IL4, and IL5 environments.
+	Troubleshoot Kubernetes, ArgoCD, Istio, Helm, networking, and application deployment issues across secure customer environments.
+	Provision and maintain cloud infrastructure using GitOps and Infrastructure-as-Code practices.
+	Collaborate with engineering, security, and customer teams to resolve complex platform issues and improve operational reliability.
+	Monitor production systems using Grafana, Prometheus, and modern observability tooling to proactively identify and resolve performance bottlenecks.
+	Support FedRAMP and DoD-compliant environments requiring high availability, security, and auditability.
+	Technologies: AWS GovCloud, Kubernetes, Docker, Helm, ArgoCD, Istio, Pulumi, GitOps, Grafana, Prometheus.
+Reliasource (DOD) Data Center Engineer
+Washington DC    
+June 2024 – December 2024
+	Managed and maintained Air National Guard Main Operating Base infrastructure supporting mission-critical operations.
+	Installed, configured, and maintained Cisco UCS chassis, VMware ESXi, and NetApp storage systems.
+	Troubleshot hardware, networking, and virtualization issues across multiple military installations.
+	Assisted Air National Guard teams with security validation, compliance checks, and post-deployment assessments.
+	Led on-site engineering activities while coordinating with National Guard Bureau stakeholders to ensure successful project execution.
+	Technologies: Cisco UCS, VMware ESXi, NetApp, Networking, Linux, Security Compliance.
+CircleCI 
+DevOps Customer Engineer
+Reston, VA 
+August 2022 - September 2023
+	Served as a trusted technical advisor for enterprise customers including Adobe, StockX, Ford, AWS, and Bank of America.
+	Guided customers through CI/CD implementation, pipeline optimization, cloud migration strategies, and DevOps best practices.
+	Conducted technical workshops, configuration reviews, training sessions, and architecture consultations.
+	Partnered with product and engineering teams to advocate for customer needs and influence product improvements.
+	Participated in escalation management for complex deployment and platform issues, driving successful customer outcomes.
+	Technologies: CircleCI, AWS, GCP, CI/CD, DevOps, Kubernetes, Docker.
+Google
+Operation Engineer Specialist
+  Reston, VA 
+July 2021 – July 2022 
+	Managed and maintained Google's third-party data center operations supporting large-scale infrastructure environments.
+	Deployed, configured, and decommissioned Dell servers, network switches, routers, ChromeOS devices, and macOS systems.
+	Coordinated planned maintenance activities and responded to critical infrastructure incidents.
+	Ensured operational readiness and reliability of data center computing resources.
+	Technologies: Linux, Networking, Data Center Operations, Hardware Engineering.
+Thomson Reuters Technical Support  - Software
+Reston, VA      
+January 2021 – July 2021
+•	Supported GoSystem Tax software and assisted accounting firms with implementation, onboarding, and troubleshooting.
+•	Conducted customer training sessions and technical consultations to improve software adoption.
+•	Implemented and supported multi-factor authentication solutions for over 100 customers.
+•	Led peer coaching and mock-call training initiatives to improve team troubleshooting effectiveness.
+•	Technologies: SaaS Support, MFA, Customer Success, Technical Troubleshooting.
+
+
+Projects
+RootLens — AI Kubernetes Troubleshooter | Python, Kubernetes, Claude API, DevSecOps
+
+Built an open-source AI-powered DevSecOps tool that analyzes Kubernetes logs, events, and pod configurations using LLM reasoning
+Automated root-cause analysis for cluster failures, generating remediation guidance and operational recommendations for DevOps/SRE teams
+Reduced mean time to resolution (MTTR) by replacing manual log triage with AI-driven diagnosis in cloud-native environments
+
+RAG Knowledge Base API | Python, FastAPI, LangChain, FAISS, Claude API
+
+Built a production REST API that answers natural language questions over a private knowledge base using Retrieval-Augmented Generation (RAG)
+Implemented semantic search with FAISS vector store and local HuggingFace embeddings, grounding answers in retrieved source documents to eliminate hallucination
+Delivered streaming token-by-token responses via Server-Sent Events (SSE) with API key authentication and persistent vector storage
